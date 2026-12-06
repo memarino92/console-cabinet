@@ -9,18 +9,30 @@ The first goal is a complete **Nintendo 64 vertical slice**, not a finished rack
 ## How it works (proposed)
 
 ```text
-Game library -> .NET session orchestration -> hardware agent -> real N64
-                                                           |         ^
-                                                   HDMI capture  controller bridge
-                                                           |
-                                                  LAN stream -> client
+Game library -> Go cabinet service -> hardware adapter -> real N64
+Browser client -> controller bridge -> real N64
+Real N64 -> HDMI capture -> LAN stream -> browser client
 ```
 
 The console itself executes the game. Console Cabinet does **not** emulate its CPU/GPU.
 
 ## Project status
 
-**Planning / research.** No validated hardware stack or working end-to-end prototype is claimed. Candidate devices and physical packaging are documented as proposals, not purchases or accepted decisions.
+**Early software prototype.** The Go API can start, inspect, and stop sessions with a fake N64 adapter. A failed startup records the reason and frees the cabinet for another session. Hardware validation remains in the research stage.
+
+## Run the session API
+
+With Docker and Compose installed, run from the repository root.
+
+```sh
+docker compose up --build
+```
+
+The API listens at http://127.0.0.1:5211. To run without Docker, use the Go version in [go.mod](go.mod) and run `go run ./cmd/cabinet`.
+
+- [Go walkthrough and API examples](docs/software/session-api.md)
+- [CI, Compose, and offline image setup](docs/software/development.md)
+- [Stack decision](docs/architecture/decisions/0002-go-cabinet-service.md)
 
 ## Start here
 - [Vision and principles](docs/vision.md)
@@ -34,7 +46,7 @@ The console itself executes the game. Console Cabinet does **not** emulate its C
 1. Validate real N64, ROM loader and HDMI capture.
 2. Stream playable video/audio over wired Ethernet.
 3. Bridge remote controller input into the native N64 port.
-4. Orchestrate game selection and reset from a .NET API.
+4. Orchestrate game selection and reset from the Go API.
 5. Package a robust, offline-capable demo; then investigate additional consoles.
 
 ## Licensing

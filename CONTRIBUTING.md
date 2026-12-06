@@ -15,4 +15,4 @@ Console Cabinet is an early-stage open-source hardware/software project. Researc
 Console modifications may damage equipment or cause injury. Disconnect power before working on boards. Validate voltages and pinouts before applying power. Do not expose mains conductors or bypass protective grounding.
 
 ## Getting started
-Read [the vision](docs/vision.md), [architecture proposal](docs/architecture/overview.md), and [first milestone](docs/milestones/001-n64-vertical-slice.md). Code/toolchain instructions will be added as implementation begins.
+Read [the vision](docs/vision.md), [architecture proposal](docs/architecture/overview.md), and [first milestone](docs/milestones/001-n64-vertical-slice.md). The [development guide](docs/software/development.md) covers Go, Compose, and the checks GitHub Actions runs. The [session API walkthrough](docs/software/session-api.md) follows a request through the code.

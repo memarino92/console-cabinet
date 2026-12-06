@@ -8,7 +8,7 @@
 | Cartridge loader | SummerCart64 or equivalent developer-friendly flashcart | Stage game images | Verify unattended loading |
 | HDMI output | PixelFX Retro GEM N64 kit or compatible alternative | Digital output | Verify motherboard and install |
 | Capture | Linux-compatible USB 3 HDMI capture, possibly Magewell | Ingest audio/video | Benchmark latency first |
-| Host | Intel N100 or used Intel business mini PC with Quick Sync | .NET Agent, capture/encode | Compare options |
+| Host | Intel N100 or used Intel business mini PC with Quick Sync | Go cabinet service, capture/encode | Compare options |
 | Node MCU | Ethernet-capable ESP32 or MCU + wired interface | Reset and controller interface | Prototype/validate |
 | Controllers | Original N64 controller + modern USB controller | Baseline and client | Needed |
 | Cabling | HDMI, USB, Cat6, N64 controller extension | Interconnects | Needed |

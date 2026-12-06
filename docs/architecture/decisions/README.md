@@ -6,5 +6,6 @@ Only accepted choices belong in accepted ADRs. Chat brainstorming, candidate har
 
 Current decisions:
 - [0001 — Original hardware executes games](0001-original-hardware.md)
+- [0002 — Go cabinet service and Docker Compose](0002-go-cabinet-service.md)
 
-Potential future ADRs: control-plane deployment, capture hardware, cartridge loading, controller transport, rack packaging.
+Potential future ADRs include capture hardware, cartridge loading, controller transport, and rack packaging.
