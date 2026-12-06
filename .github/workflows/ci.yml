@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CABINET_IMAGE: console-cabinet:${{ github.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
+        with:
+          go-version-file: go.mod
+      - name: Check Go formatting
+        run: |
+          unformatted="$(gofmt -l cmd internal)"
+          if [ -n "$unformatted" ]; then
+            printf '%s\n' "$unformatted"
+            exit 1
+          fi
+      - run: go vet ./...
+      - run: go test -race ./...
+      - name: Start the Compose deployment
+        run: |
+          docker compose up -d --build
+          curl --fail --silent --show-error --retry 10 --retry-connrefused http://127.0.0.1:5211/healthz
+      - name: Verify failure and recovery through the container
+        env:
+          CABINET_TEST_URL: http://127.0.0.1:5211
+        run: go test -count=1 -run '^TestFailedStartReleasesCabinet$' ./internal/cabinet
+      - name: Package the tested image
+        shell: bash
+        run: |
+          mkdir -p dist
+          docker image save "$CABINET_IMAGE" | gzip -n > "dist/console-cabinet-${GITHUB_SHA}.tar.gz"
+          cp compose.yaml dist/
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: console-cabinet-${{ github.sha }}
+          path: dist/
+          if-no-files-found: error
+      - name: Show container logs and stop Compose
+        if: always()
+        run: |
+          docker compose logs
+          docker compose down

@@ -1,0 +1,8 @@
+services:
+  cabinet:
+    build: .
+    image: "${CABINET_IMAGE:-console-cabinet:dev}"
+    ports:
+      - "${CABINET_BIND:-127.0.0.1}:${CABINET_PORT:-5211}:5211"
+    environment:
+      CABINET_GAME_ID: "${CABINET_GAME_ID:-demo-n64}"
